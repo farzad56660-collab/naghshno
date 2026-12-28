@@ -80,6 +80,23 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 .support-foot{padding:10px 12px;border-top:1px solid #eeeaf4;font-size:11px;color:#777;text-align:center}
 @media(max-width:480px){.support-launcher{right:12px;bottom:12px}.support-panel{right:10px;bottom:68px}}
 
+
+/* Colorful floating collaboration steps */
+#process .steps{gap:16px;align-items:stretch}
+#process .step{position:relative;overflow:hidden;border:1px solid transparent;border-radius:20px;padding:22px 20px 20px;min-height:190px;box-shadow:0 12px 28px #2c204018;transition:transform .25s ease,box-shadow .25s ease;transform:translateY(0)}
+#process .step:hover{transform:translateY(-9px);box-shadow:0 20px 34px #2c20402b}
+#process .step:nth-child(1){background:linear-gradient(145deg,#f0eaff,#fff);border-color:#d9c9ff;border-bottom:5px solid #8058d6}
+#process .step:nth-child(2){background:linear-gradient(145deg,#e1fbf4,#fff);border-color:#bceee0;border-bottom:5px solid #19a889}
+#process .step:nth-child(3){background:linear-gradient(145deg,#fff0e5,#fff);border-color:#ffdac0;border-bottom:5px solid #f08a45}
+#process .step .num{display:inline-flex;align-items:center;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:900;letter-spacing:.2px}
+#process .step:nth-child(1) .num{background:#e2d5ff;color:#633ab7}
+#process .step:nth-child(2) .num{background:#c9f3e8;color:#087e65}
+#process .step:nth-child(3) .num{background:#ffe0c9;color:#b85b1e}
+#process .step h3{font-size:21px;font-weight:900;margin:15px 0 8px;color:#29223b}
+#process .step p{font-size:14px;line-height:2;color:#514b60;font-weight:600;margin:0}
+#process .step:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;left:-30px;top:-35px;background:#ffffff75;pointer-events:none}
+@media(max-width:700px){#process .steps{grid-template-columns:1fr;gap:13px}#process .step{min-height:0;padding:19px}#process .step h3{font-size:20px}}
+
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">ن</span> نقش‌نو</a><nav class="links"><a href="#services">خدمات</a><a href="#process">روش کار</a><a href="#portfolio">نمونه‌کارها</a><a href="#about">درباره ما</a></nav><a class="btn" href="#contact">شروع همکاری</a></header>
