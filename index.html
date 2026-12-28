@@ -97,6 +97,17 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 #process .step:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;left:-30px;top:-35px;background:#ffffff75;pointer-events:none}
 @media(max-width:700px){#process .steps{grid-template-columns:1fr;gap:13px}#process .step{min-height:0;padding:19px}#process .step h3{font-size:20px}}
 
+
+/* Vertical swipe slider for the three service cards */
+#services .cards{display:flex;flex-direction:column;gap:14px;height:300px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior:contain;padding:5px 8px 8px 5px;scrollbar-width:thin;scrollbar-color:#9a82d6 #eeeaf6}
+#services .cards .card{flex:0 0 100%;width:100%;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:25px 26px}
+#services .cards .card p{max-width:560px}
+#services .cards::-webkit-scrollbar{width:6px}
+#services .cards::-webkit-scrollbar-track{background:#eeeaf6;border-radius:10px}
+#services .cards::-webkit-scrollbar-thumb{background:#9a82d6;border-radius:10px}
+#services .cards .card h3{margin-top:16px}
+@media(max-width:760px){#services .cards{height:270px;gap:12px;padding:4px}#services .cards .card{padding:21px 19px}#services .cards .card h3{font-size:20px;margin:14px 0 8px}}
+
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">ن</span> نقش‌نو</a><nav class="links"><a href="#services">خدمات</a><a href="#process">روش کار</a><a href="#portfolio">نمونه‌کارها</a><a href="#about">درباره ما</a></nav><a class="btn" href="#contact">شروع همکاری</a></header>
