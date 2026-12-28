@@ -63,6 +63,23 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 .steps .step:nth-child(2) .num{color:#168b91}
 @media(max-width:760px){.steps .step:nth-child(1),.steps .step:nth-child(2){padding:15px 16px}}
 
+
+/* Naghsheno free 24/7 support assistant */
+.support-launcher{position:fixed;right:18px;bottom:18px;z-index:9998;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#7054bd,#9a75dc);color:#fff;font:inherit;font-weight:700;box-shadow:0 8px 28px #34205a40;cursor:pointer}
+.support-panel{position:fixed;right:18px;bottom:78px;width:min(360px,calc(100vw - 28px));height:min(520px,calc(100vh - 110px));z-index:9999;background:#fff;border:1px solid #e8e1f3;border-radius:20px;box-shadow:0 18px 55px #26133b35;display:none;overflow:hidden;color:#292238;direction:rtl}
+.support-panel.open{display:flex;flex-direction:column}
+.support-head{padding:16px;background:linear-gradient(135deg,#60449f,#9671d1);color:white;display:flex;align-items:center;justify-content:space-between}
+.support-head strong{display:block;font-size:15px}.support-head small{opacity:.9;font-size:11px}
+.support-close{background:#ffffff24;border:0;color:white;border-radius:50%;width:32px;height:32px;font-size:20px;cursor:pointer}
+.support-messages{padding:14px;overflow:auto;flex:1;background:#faf9fc}
+.support-msg{padding:10px 12px;border-radius:14px;margin:0 0 10px;max-width:92%;font-size:13px;line-height:1.9;white-space:pre-line}
+.support-msg.bot{background:#fff;border:1px solid #eee8f5;margin-left:auto}
+.support-msg.user{background:#7054bd;color:#fff;margin-right:auto}
+.support-options{padding:10px 12px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #eeeaf4}
+.support-options button{background:#f2eef9;border:1px solid #e4daf3;color:#563c8d;border-radius:18px;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer}
+.support-foot{padding:10px 12px;border-top:1px solid #eeeaf4;font-size:11px;color:#777;text-align:center}
+@media(max-width:480px){.support-launcher{right:12px;bottom:12px}.support-panel{right:10px;bottom:68px}}
+
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">ن</span> نقش‌نو</a><nav class="links"><a href="#services">خدمات</a><a href="#process">روش کار</a><a href="#portfolio">نمونه‌کارها</a><a href="#about">درباره ما</a></nav><a class="btn" href="#contact">شروع همکاری</a></header>
@@ -76,5 +93,33 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 </div><p style="text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0">همه طرح‌ها ایده‌پردازی اختصاصی نقش‌نو و نمونه‌های مفهومی هستند. نشان نقش‌نو روی تصاویر برای مشخص‌بودن منبع طراحی قرار گرفته است.</p></div></section>\n<section class="section" id="about"><div class="wrap band"><div><h2 style="margin:0">کیفیت حرفه‌ای، با قیمت شفاف</h2><p>برای شروع رشد دیجیتال، لازم نیست هزینه‌های سنگین داشته باشید.</p></div><a class="btn light" href="#contact">درباره همکاری صحبت کنیم</a></div></section>
 <section class="section" id="process"><div class="wrap"><div class="sectionhead"><h2>همکاری ساده و روشن</h2><p>مسیر پروژه از ابتدا مشخص است؛ بدون پیچیدگی و هزینه‌های پنهان.</p></div><div class="steps"><div class="step"><span class="num">مرحله ۰۱</span><h3>شناخت نیاز</h3><p>هدف، مخاطب و نیازهای کسب‌وکار شما را بررسی می‌کنیم.</p></div><div class="step"><span class="num">مرحله ۰۲</span><h3>طراحی و اجرا</h3><p>راهکار مناسب را طراحی می‌کنیم و برای تأیید ارائه می‌دهیم.</p></div><div class="step"><span class="num">مرحله ۰۳</span><h3>تحویل و همراهی</h3><p>خروجی نهایی را تحویل می‌دهیم و برای ادامه مسیر همراهتان هستیم.</p></div></div></div></section>
 <section class="section" id="contact"><div class="wrap contact"><h2>آماده‌ای متفاوت دیده بشی؟</h2><p>برای دریافت مشاوره و برآورد اولیه پروژه، با ما در ارتباط باش.</p><div class="actions" style="justify-content:center;margin-top:22px"><a class="btn" href="tel:+989908158982">☎ تماس مستقیم: ۰۹۹۰۸۱۵۸۹۸۲</a><a class="btn light" href="https://wa.me/989908158982" target="_blank" rel="noopener">واتساپ بیزینس</a></div><p style="font-size:12px;margin-top:14px">برای تماس تلفنی یا پیام در واتساپ بیزینس با ما در ارتباط باشید.</p></div></section></main>
+
+<div class="support-panel" id="supportPanel" role="dialog" aria-label="پشتیبانی هوشمند نقش‌نو">
+ <div class="support-head"><div><strong>پشتیبانی نقش‌نو</strong><small>پاسخ‌گویی خودکار · ۲۴ ساعته</small></div><button class="support-close" id="supportClose" aria-label="بستن">×</button></div>
+ <div class="support-messages" id="supportMessages"><div class="support-msg bot">سلام! به پشتیبانی نقش‌نو خوش آمدید 🌷\nمن راهنمای خودکار نقش‌نو هستم. درباره خدمات، شروع سفارش یا ارتباط با ما سؤال کنید.</div></div>
+ <div class="support-options" id="supportOptions">
+  <button data-answer="services">خدمات شما چیست؟</button><button data-answer="price">قیمت‌ها چطور محاسبه می‌شوند؟</button><button data-answer="order">چطور سفارش بدهم؟</button><button data-answer="time">زمان انجام پروژه چقدر است؟</button><button data-answer="human">ارتباط با پشتیبان</button>
+ </div>
+ <div class="support-foot">پاسخ‌گوی خودکار رایگان نقش‌نو · برای موارد اختصاصی در واتساپ پیام دهید.</div>
+</div>
+<button class="support-launcher" id="supportOpen" aria-controls="supportPanel" aria-expanded="false">◉ پشتیبانی ۲۴ ساعته</button>
+<script>
+(function(){
+ const panel=document.getElementById('supportPanel'),open=document.getElementById('supportOpen'),close=document.getElementById('supportClose'),messages=document.getElementById('supportMessages'),options=document.getElementById('supportOptions');
+ if(!panel||!open||!close||!messages||!options)return;
+ const answers={
+ services:'خدمات نقش‌نو در سه حوزه ارائه می‌شود:\n• هویت بصری و برندینگ: طراحی لوگو و اقلام هویت برند\n• طراحی سایت و تجربه کاربری\n• تولید محتوا و مدیریت شبکه‌های اجتماعی\nبرای بررسی نیاز کسب‌وکارتان می‌توانید در واتساپ پیام دهید.',
+ price:'هزینه هر پروژه با توجه به نوع خدمت، امکانات، حجم کار و زمان‌بندی مشخص می‌شود. قبل از شروع، نیاز شما بررسی و برآورد هزینه شفاف ارائه می‌شود؛ بدون هزینه پنهان.',
+ order:'برای ثبت درخواست، روی دکمه واتساپ بزنید و نوع خدمت موردنظرتان را توضیح دهید. پس از بررسی نیاز و توافق درباره هزینه و زمان‌بندی، پروژه آغاز می‌شود.',
+ time:'زمان تحویل به نوع و جزئیات پروژه بستگی دارد. پس از مشخص‌شدن نیازها، زمان‌بندی دقیق پیش از شروع به شما اعلام می‌شود.',
+ human:'برای ارتباط مستقیم با تیم نقش‌نو از واتساپ بیزینس استفاده کنید.\nشماره: ۰۹۹۰۸۱۵۸۹۸۲\nhttps://wa.me/989908158982'
+ };
+ function add(text,kind){const el=document.createElement('div');el.className='support-msg '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ open.addEventListener('click',()=>{panel.classList.add('open');open.setAttribute('aria-expanded','true')});
+ close.addEventListener('click',()=>{panel.classList.remove('open');open.setAttribute('aria-expanded','false')});
+ options.addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(!b)return;const key=b.dataset.answer;add(b.textContent,'user');add(answers[key]||'برای راهنمایی بیشتر لطفاً در واتساپ پیام دهید.','bot');if(key==='human'){const a=document.createElement('a');a.href='https://wa.me/989908158982';a.target='_blank';a.rel='noopener';a.textContent='باز کردن واتساپ';a.style.cssText='display:block;text-align:center;padding:10px;color:#7054bd;font-weight:700';messages.appendChild(a);messages.scrollTop=messages.scrollHeight}});
+})();
+</script>
+
 <footer><div class="wrap foot"><span>© نقش‌نو — تمامی حقوق محفوظ است.</span><span>طراحی‌شده برای رشد کسب‌وکارهای ایرانی</span></div></footer>
 <script>document.querySelectorAll(".workart").forEach(el=>{el.addEventListener("contextmenu",e=>e.preventDefault());el.addEventListener("dragstart",e=>e.preventDefault());});</script>\n</body></html>
