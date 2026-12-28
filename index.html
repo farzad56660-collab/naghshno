@@ -374,6 +374,13 @@ document.getElementById("customerLogin")?.addEventListener("submit", async (e) =
   const button = e.submitter;
   if (button) { button.disabled = true; button.textContent = "در حال ورود…"; }
   try {
+    const alreadySignedIn = await currentUser();
+    if (alreadySignedIn) {
+      setStatus("از قبل وارد حساب هستی: " + (alreadySignedIn.name || alreadySignedIn.email) + ". می‌توانی سفارش‌هایت را پیگیری کنی.");
+      alert("تو از قبل وارد حساب شده‌ای؛ نیازی به ورود دوباره نیست.");
+      e.target.reset();
+      return;
+    }
     await account.createEmailPasswordSession({
       email: document.getElementById("loginEmail").value.trim(),
       password: document.getElementById("loginPassword").value
