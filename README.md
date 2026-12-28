@@ -4,6 +4,6 @@
 
 ## انتشار با GitHub Pages
 
-فرایند انتشار خودکار با GitHub Actions در فایل `.github/workflows/pages.yml` تنظیم شده است.
+انتشار خودکار از طریق GitHub Actions و فایل `.github/workflows/pages.yml` انجام می‌شود.
 
-صفحه اصلی وب‌سایت در فایل `index.html` قرار دارد.
+صفحه اصلی وب‌سایت: `index.html`.
