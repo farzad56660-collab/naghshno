@@ -237,12 +237,22 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
    <form class="customer-form" id="customerRequest">
     <div><label for="custName">نام و نام خانوادگی</label><input id="custName" name="name" autocomplete="name" required placeholder="نام شما"></div>
     <div><label for="custPhone">شماره موبایل</label><input id="custPhone" name="phone" type="tel" autocomplete="tel" required placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"></div>
+    <div><label for="custEmail">ایمیل</label><input id="custEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+    <div><label for="custPassword">رمز عبور</label><input id="custPassword" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="حداقل ۸ کاراکتر"></div>
     <div><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب خدمت</option><option>هویت بصری و طراحی لوگو</option><option>طراحی سایت</option><option>محتوا و شبکه‌های اجتماعی</option><option>سایر خدمات</option></select></div>
     <div><label for="custBudget">بودجه تقریبی (اختیاری)</label><select id="custBudget" name="budget"><option value="مشخص نیست">هنوز مشخص نیست</option><option>اقتصادی</option><option>متوسط</option><option>حرفه‌ای</option></select></div>
     <div class="wide"><label for="custDetails">توضیح کوتاه درباره پروژه</label><textarea id="custDetails" name="details" rows="3" placeholder="چه کاری برای کسب‌وکارتان نیاز دارید؟"></textarea></div>
     <div class="wide"><button class="btn" type="submit">ارسال درخواست در واتساپ ←</button></div>
    </form>
    <div class="customer-note">با ارسال فرم، واتساپ باز می‌شود تا درخواست را برای ما بفرستی. ثبت نهایی سفارش پس از بررسی و تأیید تیم انجام می‌شود.</div>
+  </div>
+  <div class="customer-card"><h3>ورود مشتریان</h3><p>اگر قبلاً حساب ساخته‌ای، برای پیگیری سفارش وارد شو.</p>
+   <form class="customer-form" id="customerLogin">
+    <div class="wide"><label for="loginEmail">ایمیل</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="ایمیل ثبت‌نامی"></div>
+    <div class="wide"><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="رمز عبور"></div>
+    <div class="wide"><button class="btn" type="submit">ورود به حساب</button></div>
+   </form>
+   <p class="customer-note" id="accountStatus" aria-live="polite">برای ثبت درخواست و مشاهده سفارش‌ها ابتدا حساب بساز یا وارد شو.</p>
   </div>
   <div class="customer-card"><h3>پیگیری سفارش</h3><p>کد پیگیری‌ای را که پس از ثبت نهایی سفارش از تیم نقش‌نو دریافت کرده‌ای وارد کن.</p>
    <form class="customer-form" id="trackRequest">
@@ -291,23 +301,123 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 (()=>{const modal=document.getElementById('workPreview'),art=document.getElementById('workPreviewArt'),caption=document.getElementById('workPreviewCaption'),close=document.getElementById('workPreviewClose');if(!modal||!art||!caption||!close)return;function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');art.replaceChildren()}document.querySelectorAll('#portfolio .work').forEach(card=>{card.addEventListener('click',()=>{const source=card.querySelector('.workart');if(!source)return;art.innerHTML=source.innerHTML;art.style.background=source.style.background;caption.textContent=card.querySelector('.workmeta strong')?.textContent||'نمونه‌کار نقش‌نو';modal.classList.add('open');modal.setAttribute('aria-hidden','false')})});close.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
 </script>
 
-<script>
-(()=> {
- const wa='https://wa.me/989908158982';
- const form=document.getElementById('customerRequest');
- form?.addEventListener('submit',e=>{
+<script type="module">
+import { Client, Account, TablesDB, ID, Permission, Role } from "https://cdn.jsdelivr.net/npm/appwrite@latest/+esm";
+
+const ENDPOINT = "https://fra.cloud.appwrite.io/v1";
+const PROJECT_ID = "6b302d130013b33b31bb";
+const DATABASE_ID = "6b302dba0021e9ad4f30";
+const CUSTOMERS_TABLE_ID = "6b32c00d0006646a1c2a";
+const ORDERS_TABLE_ID = "6b32c505003bd151cc4b";
+
+const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+const account = new Account(client);
+const tablesDB = new TablesDB(client);
+const statusEl = document.getElementById("accountStatus");
+const setStatus = (message) => { if (statusEl) statusEl.textContent = message; };
+const ownerPermissions = (userId) => [
+  Permission.read(Role.user(userId)),
+  Permission.update(Role.user(userId)),
+  Permission.delete(Role.user(userId))
+];
+
+async function currentUser() {
+  try { return await account.get(); } catch { return null; }
+}
+
+document.getElementById("customerRequest")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const v=id=>document.getElementById(id)?.value?.trim()||'—';
-  const msg='سلام، درخواست همکاری جدید برای نقش‌نو دارم.\nنام: '+v('custName')+'\nموبایل: '+v('custPhone')+'\nخدمت: '+v('custService')+'\nبودجه: '+v('custBudget')+'\nتوضیحات: '+v('custDetails')+'\nلطفاً درخواست من را بررسی و کد پیگیری اعلام کنید.';
-  window.open(wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
- });
- document.getElementById('trackRequest')?.addEventListener('submit',e=>{
+  const button = e.submitter;
+  if (button) { button.disabled = true; button.textContent = "در حال ثبت امن اطلاعات…"; }
+  const value = (id) => document.getElementById(id)?.value?.trim() || "";
+  try {
+    const fullName = value("custName");
+    const phone = value("custPhone");
+    const email = value("custEmail");
+    const password = value("custPassword");
+    const serviceType = value("custService");
+    const description = [value("custDetails"), "بودجه: " + (value("custBudget") || "مشخص نیست")].filter(Boolean).join("\n");
+    await account.create({ userId: ID.unique(), email, password, name: fullName });
+    await account.createEmailPasswordSession({ email, password });
+    const user = await account.get();
+    const now = new Date().toISOString();
+    await tablesDB.createRow({
+      databaseId: DATABASE_ID, tableId: CUSTOMERS_TABLE_ID, rowId: ID.unique(),
+      data: { fullName, phone, email, userId: user.$id, createdAt: now },
+      permissions: ownerPermissions(user.$id)
+    });
+    const trackingCode = "NN-" + Date.now().toString(36).toUpperCase();
+    await tablesDB.createRow({
+      databaseId: DATABASE_ID, tableId: ORDERS_TABLE_ID, rowId: ID.unique(),
+      data: {
+        userId: user.$id, orderTitle: "درخواست " + serviceType, serviceType,
+        description, status: "pending", trackingCode, createdAt: now
+      },
+      permissions: ownerPermissions(user.$id)
+    });
+    setStatus("حساب ساخته شد و درخواست در پایگاه داده ثبت شد. کد پیگیری شما: " + trackingCode);
+    document.getElementById("orderCode").value = trackingCode;
+    alert("ثبت‌نام و ثبت درخواست با موفقیت انجام شد.\nکد پیگیری: " + trackingCode);
+    e.target.reset();
+  } catch (error) {
+    console.error("Naghsheno registration error:", error);
+    const msg = error?.message || "خطای نامشخص";
+    alert("ثبت درخواست انجام نشد: " + msg + "\nاگر این ایمیل قبلاً ثبت شده، از فرم ورود استفاده کن.");
+    setStatus("ثبت انجام نشد: " + msg);
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "ثبت درخواست و ساخت حساب ←"; }
+  }
+});
+
+document.getElementById("customerLogin")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const code=document.getElementById('orderCode').value.trim();
-  const msg='سلام، لطفاً وضعیت سفارش من با کد پیگیری '+code+' را اعلام کنید.';
-  window.open(wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
- });
-})();
+  const button = e.submitter;
+  if (button) { button.disabled = true; button.textContent = "در حال ورود…"; }
+  try {
+    await account.createEmailPasswordSession({
+      email: document.getElementById("loginEmail").value.trim(),
+      password: document.getElementById("loginPassword").value
+    });
+    const user = await account.get();
+    setStatus("ورود موفق بود. اکنون می‌توانی سفارش‌های خودت را پیگیری کنی.");
+    alert("با موفقیت وارد شدی.");
+    e.target.reset();
+  } catch (error) {
+    alert("ورود انجام نشد: " + (error?.message || "اطلاعات ورود را بررسی کن."));
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "ورود به حساب"; }
+  }
+});
+
+document.getElementById("trackRequest")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const user = await currentUser();
+    if (!user) {
+      alert("برای پیگیری سفارش، ابتدا از بخش ورود مشتریان وارد حساب خود شو.");
+      return;
+    }
+    const code = document.getElementById("orderCode").value.trim();
+    const result = await tablesDB.listRows({
+      databaseId: DATABASE_ID,
+      tableId: ORDERS_TABLE_ID,
+      queries: []
+    });
+    const order = result.rows.find(row => row.trackingCode === code && row.userId === user.$id);
+    if (!order) {
+      alert("سفارشی با این کد در حساب شما پیدا نشد.");
+      return;
+    }
+    alert("وضعیت سفارش: " + order.status + "\nعنوان: " + order.orderTitle + "\nکد پیگیری: " + order.trackingCode);
+  } catch (error) {
+    console.error("Naghsheno tracking error:", error);
+    alert("استعلام سفارش انجام نشد: " + (error?.message || "خطای نامشخص"));
+  }
+});
+
+currentUser().then(user => {
+  if (user) setStatus("وارد حساب هستی: " + (user.name || user.email));
+});
 </script>
 </body></html>
 <!-- refresh GitHub Pages deployment -->
