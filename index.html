@@ -112,6 +112,41 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 @media(max-width:760px){#services .cards{height:285px;gap:12px;padding:4px 4px 12px}#services .cards .card{padding:22px 20px}#services .cards .card h3{font-size:23px;margin:14px 0 10px}#services .cards .card p{font-size:16px;line-height:2}#services .cards .ico{width:60px;height:60px;font-size:31px}}
 
 
+
+/* برجسته‌سازی راه‌های ارتباطی نقش‌نو */
+.contact .actions .btn{
+  min-height:58px;
+  padding:15px 25px;
+  border:0;
+  border-radius:18px;
+  font-size:clamp(16px,2vw,19px);
+  font-weight:900;
+  letter-spacing:0;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  animation:contactFloat 3s ease-in-out infinite;
+}
+.contact .actions .btn:first-child{
+  color:#fff;
+  background:linear-gradient(135deg,#6654e8,#9275ff);
+  box-shadow:0 12px 26px #7058e855,0 0 0 4px #7763ee18;
+}
+.contact .actions .btn.light{
+  color:#fff;
+  background:linear-gradient(135deg,#16b96c,#35d98b);
+  box-shadow:0 12px 26px #18b96a55,0 0 0 4px #1bc8781c;
+}
+.contact .actions .btn:hover{
+  transform:translateY(-5px) scale(1.035);
+  filter:saturate(1.15);
+}
+.contact .actions .btn:first-child:hover{box-shadow:0 17px 32px #7058e877}
+.contact .actions .btn.light:hover{box-shadow:0 17px 32px #18b96a77}
+.contact .actions .btn:focus-visible{outline:3px solid #ffbd4a;outline-offset:4px}
+@keyframes contactFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:600px){
+ .contact .actions{align-items:stretch;flex-direction:column;max-width:360px;margin-left:auto!important;margin-right:auto!important}
+ .contact .actions .btn{width:100%;font-size:17px;padding:15px 14px}
+}
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">ن</span> نقش‌نو</a><nav class="links"><a href="#services">خدمات</a><a href="#process">روش کار</a><a href="#portfolio">نمونه‌کارها</a><a href="#about">درباره ما</a></nav><a class="btn" href="#contact">شروع همکاری</a></header>
