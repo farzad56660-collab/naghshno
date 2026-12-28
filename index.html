@@ -409,8 +409,7 @@ document.getElementById("customerLogin")?.addEventListener("submit", async (e) =
       password: document.getElementById("loginPassword").value
     });
     const user = await account.get();
-    setStatus("ورود موفق بود. اکنون می‌توانی سفارش‌های خودت را پیگیری کنی.");
-    alert("با موفقیت وارد شدی.");
+    showSignedIn(user, true);
     e.target.reset();
   } catch (error) {
     alert("ورود انجام نشد: " + (error?.message || "اطلاعات ورود را بررسی کن."));
@@ -446,7 +445,8 @@ document.getElementById("trackRequest")?.addEventListener("submit", async (e) =>
 });
 
 currentUser().then(user => {
-  if (user) setStatus("وارد حساب هستی: " + (user.name || user.email));
+  if (user) showSignedIn(user, false);
+  else showSignedOut();
 });
 </script>
 </body></html>
