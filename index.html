@@ -233,7 +233,7 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 <section class="section" id="customer"><div class="wrap customer-area">
  <div class="sectionhead"><h2>پنل مشتریان نقش‌نو</h2><p>درخواست همکاری‌ات را ثبت کن و برای پیگیری سفارش با کد سفارش با ما در ارتباط باش.</p></div>
  <div class="customer-grid">
-  <div class="customer-card"><h3>ثبت درخواست همکاری</h3><p>اطلاعات اولیه را وارد کن تا درخواستت از طریق واتساپ برای تیم نقش‌نو ارسال شود.</p>
+  <div class="customer-card"><h3>ثبت درخواست همکاری</h3><p>با ایمیل و رمز عبور حساب بساز؛ درخواستت به‌صورت امن در پنل نقش‌نو ثبت می‌شود.</p>
    <form class="customer-form" id="customerRequest">
     <div><label for="custName">نام و نام خانوادگی</label><input id="custName" name="name" autocomplete="name" required placeholder="نام شما"></div>
     <div><label for="custPhone">شماره موبایل</label><input id="custPhone" name="phone" type="tel" autocomplete="tel" required placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷"></div>
@@ -242,9 +242,9 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
     <div><label for="custService">خدمت موردنیاز</label><select id="custService" name="service" required><option value="">انتخاب خدمت</option><option>هویت بصری و طراحی لوگو</option><option>طراحی سایت</option><option>محتوا و شبکه‌های اجتماعی</option><option>سایر خدمات</option></select></div>
     <div><label for="custBudget">بودجه تقریبی (اختیاری)</label><select id="custBudget" name="budget"><option value="مشخص نیست">هنوز مشخص نیست</option><option>اقتصادی</option><option>متوسط</option><option>حرفه‌ای</option></select></div>
     <div class="wide"><label for="custDetails">توضیح کوتاه درباره پروژه</label><textarea id="custDetails" name="details" rows="3" placeholder="چه کاری برای کسب‌وکارتان نیاز دارید؟"></textarea></div>
-    <div class="wide"><button class="btn" type="submit">ارسال درخواست در واتساپ ←</button></div>
+    <div class="wide"><button class="btn" type="submit">ثبت درخواست و ساخت حساب ←</button></div>
    </form>
-   <div class="customer-note">با ارسال فرم، واتساپ باز می‌شود تا درخواست را برای ما بفرستی. ثبت نهایی سفارش پس از بررسی و تأیید تیم انجام می‌شود.</div>
+   <div class="customer-note">اطلاعات حساب و درخواست در پایگاه داده نقش‌نو ذخیره می‌شود. رمز عبور فقط توسط سرویس احراز هویت Appwrite مدیریت می‌شود.</div>
   </div>
   <div class="customer-card"><h3>ورود مشتریان</h3><p>اگر قبلاً حساب ساخته‌ای، برای پیگیری سفارش وارد شو.</p>
    <form class="customer-form" id="customerLogin">
@@ -260,7 +260,7 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
     <div class="wide"><button class="btn light" type="submit">درخواست وضعیت سفارش</button></div>
    </form>
    <div class="track-list"><div class="track-stage"><span class="track-dot"></span>در انتظار بررسی درخواست</div><div class="track-stage"><span class="track-dot"></span>در حال طراحی و اجرا</div><div class="track-stage"><span class="track-dot"></span>آماده تحویل</div></div>
-   <div class="customer-note">فعلاً استعلام کد پیگیری از طریق واتساپ انجام می‌شود. نمایش خودکار وضعیت و ساخت حساب کاربری اختصاصی پس از اتصال پایگاه داده امن فعال خواهد شد.</div>
+   <div class="customer-note">برای مشاهده وضعیت، ابتدا وارد حساب خود شو و کد پیگیری را وارد کن.</div>
   </div>
  </div>
 </div></section>
@@ -302,7 +302,7 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 </script>
 
 <script type="module">
-import { Client, Account, TablesDB, ID, Permission, Role } from "https://cdn.jsdelivr.net/npm/appwrite@latest/+esm";
+import { Client, Account, TablesDB, ID, Permission, Role, Query } from "https://cdn.jsdelivr.net/npm/appwrite@latest/+esm";
 
 const ENDPOINT = "https://fra.cloud.appwrite.io/v1";
 const PROJECT_ID = "6b302d130013b33b31bb";
@@ -401,7 +401,7 @@ document.getElementById("trackRequest")?.addEventListener("submit", async (e) =>
     const result = await tablesDB.listRows({
       databaseId: DATABASE_ID,
       tableId: ORDERS_TABLE_ID,
-      queries: []
+      queries: [Query.equal("trackingCode", [code])]
     });
     const order = result.rows.find(row => row.trackingCode === code && row.userId === user.$id);
     if (!order) {
