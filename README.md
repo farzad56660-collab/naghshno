@@ -4,9 +4,6 @@
 
 ## انتشار با GitHub Pages
 
-1. در مخزن به Settings → Pages بروید.
-2. در بخش Build and deployment، گزینه Deploy from a branch را انتخاب کنید.
-3. Branch را روی `main` و پوشه را روی `/ (root)` قرار دهید و Save کنید.
-4. پس از پایان انتشار، نشانی سایت در همان بخش نمایش داده می‌شود.
+فرایند انتشار خودکار با GitHub Actions در فایل `.github/workflows/pages.yml` تنظیم شده است.
 
-صفحه اصلی در `index.html` قرار دارد.
+صفحه اصلی وب‌سایت در فایل `index.html` قرار دارد.
