@@ -383,7 +383,8 @@ document.getElementById("customerRequest")?.addEventListener("submit", async (e)
       },
       permissions: ownerPermissions(user.$id)
     });
-    showSignedIn(user, true);\n    setStatus("حساب ساخته شد و درخواست در پایگاه داده ثبت شد. کد پیگیری شما: " + trackingCode);
+    showSignedIn(user, true);
+    setStatus("حساب ساخته شد و درخواست در پایگاه داده ثبت شد. کد پیگیری شما: " + trackingCode);
     document.getElementById("orderCode").value = trackingCode;
     alert("ثبت‌نام و ثبت درخواست با موفقیت انجام شد.\nکد پیگیری: " + trackingCode);
     e.target.reset();
@@ -404,7 +405,7 @@ document.getElementById("customerLogin")?.addEventListener("submit", async (e) =
   try {
     const alreadySignedIn = await currentUser();
     if (alreadySignedIn) {
-      setStatus("از قبل وارد حساب هستی: " + (alreadySignedIn.name || alreadySignedIn.email) + ". می‌توانی سفارش‌هایت را پیگیری کنی.");
+      showSignedIn(alreadySignedIn, false);
       alert("تو از قبل وارد حساب شده‌ای؛ نیازی به ورود دوباره نیست.");
       e.target.reset();
       return;
