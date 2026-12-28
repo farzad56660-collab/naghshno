@@ -185,6 +185,17 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 .portfolio.portfolio-slider{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 18px;scroll-snap-type:x mandatory;scroll-padding:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
 .portfolio-slider .work{flex:0 0 min(48%,390px);scroll-snap-align:start;}
 @media(max-width:760px){.portfolio.portfolio-slider{gap:12px}.portfolio-slider .work{flex:0 0 86%;}.portfolio-slider .workart{height:235px}}
+
+/* بزرگ‌نمایی نمونه‌کار با لمس کارت */
+.work{cursor:zoom-in}
+.work-preview{position:fixed;inset:0;z-index:9999;background:rgba(15,12,30,.88);display:none;align-items:center;justify-content:center;padding:18px}
+.work-preview.open{display:flex}
+.work-preview-box{position:relative;width:min(900px,96vw);max-height:92vh;background:#fff;border-radius:20px;padding:12px;box-shadow:0 24px 80px #0006}
+.work-preview-art{height:min(68vh,560px);min-height:220px;border-radius:13px;overflow:hidden;position:relative}
+.work-preview-art svg{width:100%;height:100%;display:block}
+.work-preview-close{position:absolute;z-index:2;top:18px;left:18px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#241b3d;font-size:28px;cursor:pointer;box-shadow:0 3px 14px #0003}
+.work-preview-caption{text-align:center;padding:10px 4px 2px;font-weight:800;color:#33284c}
+@media(max-width:600px){.work-preview{padding:9px}.work-preview-box{width:100%;padding:8px}.work-preview-art{height:55vh;min-height:190px}}
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">ن</span> نقش‌نو</a><nav class="links"><a href="#services">خدمات</a><a href="#process">روش کار</a><a href="#portfolio">نمونه‌کارها</a><a href="#about">درباره ما</a></nav><a class="btn" href="#contact">شروع همکاری</a></header>
@@ -227,5 +238,11 @@ h1,h2,.sectionhead h2,.card h3,.contact h2{font-family:Lalezar,Vazirmatn,sans-se
 })();
 </script>
 
+
+<div class="work-preview" id="workPreview" aria-hidden="true"><div class="work-preview-box"><button class="work-preview-close" id="workPreviewClose" aria-label="بستن">×</button><div class="work-preview-art" id="workPreviewArt"></div><div class="work-preview-caption" id="workPreviewCaption"></div></div></div>
 <footer><div class="wrap foot"><span>© نقش‌نو — تمامی حقوق محفوظ است.</span><span>طراحی‌شده برای رشد کسب‌وکارهای ایرانی</span></div></footer>
-<script>document.querySelectorAll(".workart").forEach(el=>{el.addEventListener("contextmenu",e=>e.preventDefault());el.addEventListener("dragstart",e=>e.preventDefault());});</script>\n</body></html>
+<script>document.querySelectorAll(".workart").forEach(el=>{el.addEventListener("contextmenu",e=>e.preventDefault());el.addEventListener("dragstart",e=>e.preventDefault());});</script>\n
+<script>
+(()=>{const modal=document.getElementById('workPreview'),art=document.getElementById('workPreviewArt'),caption=document.getElementById('workPreviewCaption'),close=document.getElementById('workPreviewClose');if(!modal||!art||!caption||!close)return;function hide(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');art.replaceChildren()}document.querySelectorAll('#portfolio .work').forEach(card=>{card.addEventListener('click',()=>{const source=card.querySelector('.workart');if(!source)return;art.innerHTML=source.innerHTML;art.style.background=source.style.background;caption.textContent=card.querySelector('.workmeta strong')?.textContent||'نمونه‌کار نقش‌نو';modal.classList.add('open');modal.setAttribute('aria-hidden','false')})});close.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})})();
+</script>
+</body></html>
